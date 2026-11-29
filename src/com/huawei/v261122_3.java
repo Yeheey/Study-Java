@@ -31,8 +31,6 @@ public class v261122_3 {
     */
     
     static int totalTax; // 总计税费金额
-    static List<Integer> path; // 路径
-    
     
     /**
      * unitPrice 商品单价
@@ -79,33 +77,19 @@ public class v261122_3 {
             return Integer.parseInt(b.getLast()) - Integer.parseInt(a.getLast());
         });
         
-        // 最终金额为：商品单价 × 数量 - (base) + 税费 - tax；
+        // 最终金额为：商品单价 × 数量 - (base) + 税费 - totalTax；
         // 价外税 不能超过商品总价的一半
         int base = unitPrice * quantity; // 商品单价 × 数量
-        int tax = 0; // 税费 -> 价外税
-        int limit = (base) / 2; // tax 上限
+        int limit = (base) / 2; // totalTax 上限
         
+        // 最后选出来合法的税费值 转化为在count中选出几个值之和不超过limit
         List<Integer> count = new ArrayList<>();
         for (List<String> item : list) {
             if (item.get(1).equals("N") && item.get(2).equals("Y")) {
                 int curAmount = Integer.parseInt(item.get(3));
                 count.add(curAmount);
-                // if (tax > limit) {
-                //     break;
-                // }
-                // int curAmount = Integer.parseInt(item.get(3));
-                // if (curAmount == limit) {
-                //     tax = limit;
-                // }
-                // if (curAmount < limit && i + 1 < list.size()) {
-                //     int nextAmount = Integer.parseInt(list.get(i + 1).get(3));
-                //     if (curAmount + nextAmount <= limit) {
-                //         tax += curAmount + nextAmount;
-                //     }
-                // }
             }
         }
-        
         
         totalTax = 0;
         
@@ -127,16 +111,23 @@ public class v261122_3 {
         // 在count数组中 找不超过limit的最大值
         if (visited[idx]) return;
         if (count.get(idx) + cur > limit) return;
+        // 提前收集答案
         if (count.get(idx) + cur == limit) {
             totalTax = limit;
             return;
         }
+        
+        // 加入当前值
         visited[idx] = true;
         cur = cur + count.get(idx);
-        totalTax = max(totalTax, cur);
+        totalTax = Math.max(totalTax, cur);
+        
+        // 递归下一个
         for (int x = idx + 1; x < count.size(); x++) {
             dfs(x, limit, count, visited, cur);
         }
+        
+        // 回溯
         visited[idx] = false;
         cur = cur - count.get(idx);
         return;
