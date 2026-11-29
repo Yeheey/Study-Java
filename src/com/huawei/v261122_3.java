@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import static java.lang.Math.max;
+
 public class v261122_3 {
     /*
-        【商品计税金额计算】--【模拟计算+排序】
+        【商品计税金额计算】--【模拟计算+排序+贪心】
         题目描述
         发票系统中商品计税后的最终金额为：商品单价 × 数量 + 税费；其中税费包括价内税和价外税，价内税已在商用价格中包含，无需再计算，价外税需要单独计算且税额有上限。
         
@@ -28,6 +30,10 @@ public class v261122_3 {
         去重按原列表顺序保留每个名称最后出现的整条记录，随后再按标志分类；不满足 (N,Y) 的记录不额外增加最终金额。taxAmount 是该税种本次可计入的总额，不再乘以商品数量。
     */
     
+    static int totalTax; // 总计税费金额
+    static List<Integer> path; // 路径
+    
+    
     /**
      * unitPrice 商品单价
      * quantity 商品数量
@@ -36,12 +42,6 @@ public class v261122_3 {
      * taxAmount 是该税种本次可计入的总额，不再乘以商品数量
      * */
     public static int solve(int unitPrice, int quantity, String[][] taxes) {
-        // 最终金额为：商品单价 × 数量 - (base) + 税费 - tax；
-        // 价外税 不能超过商品总价的一半
-        int base = unitPrice * quantity; // 商品单价 × 数量
-        int tax = 0; // 税费 -> 价外税
-        int limit = (base) / 2; // tax 上限
-        
         // 去重 key-taxName value-taxAmount
         HashMap<String, String> map = new HashMap<>();
         // 排顺序 [[taxName,withinPriceFlag,accountingFlag,taxAmount]]
@@ -75,17 +75,71 @@ public class v261122_3 {
             map.put(taxName, taxAmount);
         }
         
+        list.sort((a, b) -> {
+            return Integer.parseInt(b.getLast()) - Integer.parseInt(a.getLast());
+        });
+        
+        // 最终金额为：商品单价 × 数量 - (base) + 税费 - tax；
+        // 价外税 不能超过商品总价的一半
+        int base = unitPrice * quantity; // 商品单价 × 数量
+        int tax = 0; // 税费 -> 价外税
+        int limit = (base) / 2; // tax 上限
+        
+        List<Integer> count = new ArrayList<>();
         for (List<String> item : list) {
             if (item.get(1).equals("N") && item.get(2).equals("Y")) {
-                if (tax + Integer.parseInt(item.get(3)) <= limit) {
-                    tax += Integer.parseInt(item.get(3));
-                }
+                int curAmount = Integer.parseInt(item.get(3));
+                count.add(curAmount);
+                // if (tax > limit) {
+                //     break;
+                // }
+                // int curAmount = Integer.parseInt(item.get(3));
+                // if (curAmount == limit) {
+                //     tax = limit;
+                // }
+                // if (curAmount < limit && i + 1 < list.size()) {
+                //     int nextAmount = Integer.parseInt(list.get(i + 1).get(3));
+                //     if (curAmount + nextAmount <= limit) {
+                //         tax += curAmount + nextAmount;
+                //     }
+                // }
             }
         }
         
-        System.out.println("map" + map);
-        System.out.println("list" + list);
-        return base + Math.min(limit, tax);
+        
+        totalTax = 0;
+        
+        boolean[] visited = new boolean[count.size()];
+        for (int i = 0; i < count.size(); i++) {
+            dfs(i, limit, count, visited, 0);
+        }
+        
+        // System.out.println("map" + map);
+        // System.out.println("list" + list);
+        // System.out.println("limit" + limit);
+        // System.out.println("count" + count);
+        // System.out.println("totalTax:" + totalTax);
+        
+        return base + totalTax;
+    }
+    
+    static void dfs(int idx, int limit, List<Integer> count, boolean[] visited, int cur) {
+        // 在count数组中 找不超过limit的最大值
+        if (visited[idx]) return;
+        if (count.get(idx) + cur > limit) return;
+        if (count.get(idx) + cur == limit) {
+            totalTax = limit;
+            return;
+        }
+        visited[idx] = true;
+        cur = cur + count.get(idx);
+        totalTax = max(totalTax, cur);
+        for (int x = idx + 1; x < count.size(); x++) {
+            dfs(x, limit, count, visited, cur);
+        }
+        visited[idx] = false;
+        cur = cur - count.get(idx);
+        return;
     }
     
     static void main() {
@@ -106,6 +160,12 @@ public class v261122_3 {
         String[][] taxes2 = {{"IPI", "N", "Y", "80"}, {"IPI", "N", "Y", "40"}, {"COFINS", "N", "Y", "30"}};
         // 140
         System.out.println(solve(unitPrice2, quantity2, taxes2));
+        
+        int unitPrice3 = 20;
+        int quantity3 = 1;
+        String[][] taxes3 = {{"A", "N", "Y", "6"}, {"B", "N", "Y", "5"}, {"C", "N", "Y", "5"}};
+        // 30
+        System.out.println(solve(unitPrice3, quantity3, taxes3));
     }
 }
 
