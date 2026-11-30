@@ -1,12 +1,13 @@
 package com.huawei;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
+import java.util.Queue;
 
 public class v260729_1_ysy {
     /*
-    【26.7.29-1】能量对撞--【模拟计算】--【二刷用时40min 注意是栈内球和当前球比较 梳理好逻辑再写-50min】
+    【26.7.29-1】能量对撞--【模拟计算】--三刷20min
     题目描述
     在一个充满魔法能量的消除游戏中，一排排不同颜色的能量球（代表不同质量/能量值）静止在网格中。当玩家触发消除机制时，相邻的能量球会发生相互碰撞。
     
@@ -30,39 +31,48 @@ public class v260729_1_ysy {
     输出最终留在场上的所有能量球序列，以数组形式表示，格式为 [b1,b2,...,bm]。
     */
     
+    /**
+     * len - 能量球个数
+     * energies - 能量值列表
+     * */
     static List<Integer> solve(int len, int[] energies) {
         List<Integer> res = new ArrayList<>();
-        // 判断只有一个的情况
+        
         if (len == 1) {
             res.add(energies[0]);
             return res;
         }
-        // 用于存放上场的能量球
-        Stack<Integer> stack = new Stack<>();
         
-        int i = 0;
-        while (i < len) {
-            // 当前上场球
-            int cur = energies[i];
-            // 1.如果栈内为空 存入当前存活球 跳出本次循环
-            if (stack.isEmpty()) {
-                stack.add(cur);
-                i++;
-                continue;
+        int idx = 0;
+        Queue<Integer> q = new ArrayDeque<>();
+        
+        while (idx < len) {
+            int cur = energies[idx]; // 查看当前上场的能量球
+            if (q.isEmpty()) {
+                // 如果队列空  先存一个能量球
+                q.offer(cur);
+                if (idx == len - 1) {
+                    res.add(cur);
+                    return res;
+                } else {
+                    // 更新当前能量球为下一个
+                    idx++;
+                    cur = energies[idx];
+                }
             }
-            // 2.如果栈内非空 弹出栈顶 和当前球比较
-            int stackPeek = stack.pop();
-            
-            if (stackPeek < energies[i]) {
-                stack.add(energies[i]);
+            int top = q.peek(); // 查看队首 - 上一次存活的能量球
+            if (top > cur) {
+                // q队内不操作
+            } else if (top == cur) {
+                q.poll();
+            } else {
+                q.poll();
+                q.offer(cur);
             }
-            if (stackPeek > energies[i]) {
-                stack.add(stackPeek);
-            }
-            
-            i++;
+            idx++;
         }
-        res = stack;
+        
+        res.addAll(q);
         
         return res;
     }
@@ -71,13 +81,12 @@ public class v260729_1_ysy {
         int n = 5;
         int[] nums = {3, 5, 5, 2, 3};
         // [3]
+        System.out.println(solve(n, nums));
         
         int n1 = 5;
         int[] nums1 = {2, 3, 6, 2, 4};
         // [6]
-        System.out.println(solve(n, nums));
         System.out.println(solve(n1, nums1));
-        
     }
 }
 

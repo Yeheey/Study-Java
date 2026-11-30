@@ -1,12 +1,11 @@
 package com.huawei;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class v260909_2_ysy {
     /*
-     【26.9.9-2】图的遍历
+     【26.9.9-2】图的遍历--3刷27min【邻接表的DFS不熟悉】
      题目描述
      给定一个无向图，顶点编号从 1 到 n；从顶点 1 出发，进行深度优先搜索(DFS)
      当某个顶点有多个邻接点时，按照编号从小到大的顺序依次访问，输出遍历过程中访问顶点的顺序。
@@ -20,50 +19,66 @@ public class v260909_2_ysy {
      输出描述
      数组：数组元素表示深度优先搜索访问顶点的顺序（从 1 开始）；
      */
-    static List<Integer> res = new ArrayList<>();
     
-    static List<Integer> solve(int n, int m, int[][] edges) {
-        List<List<Integer>> graph = new ArrayList<>();
-        for (int i = 0; i <= n; i++) {
-            graph.add(new ArrayList<>());
+    static boolean[] visited;
+    static List<List<Integer>> edges; // 邻接表
+    
+    /**
+     * node 是邻接表的下标 1-n
+     * */
+    static void dfs(int node, int n, List<Integer> res) {
+        // node越界 或者 已经访问过
+        if (node > n || visited[node]) {
+            return;
         }
         
-        for (final int[] edge : edges) {
-            int u = edge[0];
-            int v = edge[1];
-            graph.get(u).add(v);
-            graph.get(v).add(u);
+        // 节点node已经访问过
+        res.add(node);
+        visited[node] = true;
+        
+        // 获取当前node 连接的其他值
+        List<Integer> edge = edges.get(node);
+        for (int e : edge) {
+            dfs(e, n, res);
         }
         
-        for (int i = 0; i < n; i++) {
-            Collections.sort(graph.get(i));
+    }
+    
+    /**
+     * n：顶点数
+     * m：边数 graph.length
+     * graph：无向边
+     * */
+    static List<Integer> solve(int n, int m, int[][] graph) {
+        List<Integer> res = new ArrayList<>();
+        // 初始化
+        visited = new boolean[n + 1]; // 索引0 无用 只占位置
+        edges = new ArrayList<>();
+        
+        // 索引是下标 1-n 值是编号连接点的集合
+        for (int i = 0; i < n + 1; i++) {
+            edges.add(new ArrayList<>());
         }
         
-        boolean[] visited = new boolean[n + 1];
-        // res.clear();
-        dfs(1, visited, graph);
+        for (int i = 0; i < m; i++) {
+            int u = graph[i][0];
+            int v = graph[i][1];
+            // 双向加边
+            edges.get(u).add(v);
+            edges.get(v).add(u);
+        }
         
+        // 从edges的第1位开始遍历
+        // [[], [2, 3], [1, 4], [1, 5, 6], [2], [3], [3]]
+        dfs(1, n, res);
         return res;
     }
-    
-    static void dfs(int i, boolean[] visited, List<List<Integer>> graph) {
-        if (visited[i]) return;
-        // 当前节点没有访问过
-        visited[i] = true;
-        res.add(i);
-        List<Integer> tmp = graph.get(i); // 当前节点的下一个节点集合
-        for (Integer integer : tmp) {
-            dfs(integer, visited, graph);
-        }
-        return;
-    }
-    
     
     public static void main(String[] args) {
         int n = 6;
         int m = 5;
-        int[][] edges = {{1, 2}, {1, 3}, {2, 4}, {3, 5}, {3, 6}};
-        System.out.print(solve(n, m, edges));
+        int[][] graph = {{1, 2}, {1, 3}, {2, 4}, {3, 5}, {3, 6}};
         // 预期输出：[1, 2, 4, 3, 5, 6]
+        System.out.print(solve(n, m, graph));
     }
 }
