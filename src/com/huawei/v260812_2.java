@@ -4,7 +4,7 @@ import java.util.*;
 
 public class v260812_2 {
     /*
-    【26.8.12-2】获取二叉树第k层的数值--【二叉树+BFS】
+    【26.8.12-2】获取二叉树第k层的数值--【二叉树+BFS】--三刷26min
     题目描述
     给定一棵节点数为 n 的二叉树，树中每个节点均有一个节点编号和整型取值，节点编号取值 0 到 n−1，根节点所在层为第 0 层，其子节点为第 1 层，以此类推。
     已知节点取值以及节点父子关系，请返回第 k 层节点取值列表，按升序排列并去重。
@@ -19,65 +19,52 @@ public class v260812_2 {
     输出描述
     第 k 层节点的取值列表，升序排列并去除重复值。
     */
+    // static boolean[] visited; // 是否访问过
+    static List<List<Integer>> graph; // 邻接表
     
+    /**
+     * n-节点个数 1≤n≤1000  根节点是0 - 第0层
+     * vals[i]-编号为i的节点值 −1000≤vals[i]≤1000
+     * edges-[[父节点编号, 子节点编号],[...]]
+     * k-返回第 k 层节点取值列表，按升序排列并去重
+     * */
     static List<Integer> solve(int n, int[] vals, int[][] edges, int k) {
+        Deque<Integer> q = new ArrayDeque<>(); // 队列存下标
+        q.offer(0);
+        int level = 0; // 当前为第0层
         
-        // 1.存一个相邻表
-        List<List<Integer>> children = new ArrayList<>();
+        List<Integer> levels = new ArrayList<>(); // 存目标层的节点编号
         
-        for (int i = 0; i < vals.length; i++) {
-            children.add(new ArrayList<>());
-        }
-        for (int[] edge : edges) {
-            int fatherNode = edge[0];
-            int childNode = edge[1];
-            // 下标是节点编号 值是当前节点的子节点编号
-            children.get(fatherNode).add(childNode);
-        }
-        System.out.println("children:" + children);
-        
-        // 2.设置一个队列 存当前层的节点编号 根据编号去找vals对应值
-        Queue<Integer> queue = new ArrayDeque<>();
-        queue.offer(0); // 默认根节点为0
-        
-        // 设置一个set用于去重
-        HashSet<Integer> resSet = new HashSet<Integer>();
-        
-        int curLevel = 0; // 当前层
-        
-        while (!queue.isEmpty()) {
-            // ✅【重点修复】进入一层，先固定本层节点总数！！
-            int levelSize = queue.size();
+        while (!q.isEmpty()) {
+            // 当前层的节点数
+            int size = q.size();
             
-            // 2.1 如果当前层就是要找的目标层
-            if (curLevel == k) {
-                // 把队里的值拿出来-下标 根据下标去找vals对应值 存到结果中
-                for (int i = 0; i < levelSize; i++) {
-                    int node = queue.poll();
-                    resSet.add(vals[node]);
-                    
-                }
-                // ✅收集完目标层，后面不用继续遍历子节点了，直接跳出while
+            // 当前层就是目标层
+            if (level == k) {
+                levels.addAll(q);
                 break;
             }
             
-            
-            // 2.2 如果非目标层 则需要遍历当前层
-            for (int i = 0; i < levelSize; i++) {
-                int node = queue.poll();
-                // 拿到当前层的子节点
-                // queue.addAll(children.get(node));
-                for (int child : children.get(node)) {
-                    queue.add(child);
+            // 根据父节点个数 BFS循环找其每一个子节点
+            for (int i = 0; i < size; i++) {
+                int cur = q.poll(); // 当前节点
+                // 根据cur - 找其子节点
+                for (int[] edge : edges) {
+                    if (edge[0] == cur) {
+                        q.offer(edge[1]); // 子节点入队
+                    }
                 }
             }
             
-            // 2.3 层数加1
-            curLevel++;
+            level++; // 层数+1
         }
         
-        // 3.数组排序
-        List<Integer> res = new ArrayList<>(resSet);
+        HashSet<Integer> set = new HashSet<>(); // 去重
+        for (int id : levels) {
+            int c = vals[id];
+            set.add(c);
+        }
+        List<Integer> res = new ArrayList<>(set);
         Collections.sort(res);
         
         return res;
@@ -87,8 +74,15 @@ public class v260812_2 {
         int n = 5;
         int[] vals = {5, 3, 8, 3, 7};
         int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {1, 4}};
-        int k = 1;
+        int k = 2; // [3,7]
+        // int k = 1; // [3,8]
+        System.out.println("ans:" + solve(n, vals, edges, k));
         
-        System.out.println("ans:" + solve(n, vals, edges, k)); // 4
+        int n1 = 7;
+        int[] vals1 = {10, 5, 8, 1, 6, 7, 9};
+        int[][] edges1 = {{0, 1}, {0, 2}, {1, 3}, {1, 4}, {2, 5}, {2, 6}};
+        // int k1 = 1; // [5,8]
+        int k1 = 2; // [1,6,7,9]
+        System.out.println("ans:" + solve(n1, vals1, edges1, k1));
     }
 }

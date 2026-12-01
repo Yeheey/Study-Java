@@ -67,7 +67,7 @@ public class v261108_3_ai_answer {
         
         // 重头继续递归
         for (int i = 0; i < orders.length; i++) {
-            if(visited[i]){
+            if (visited[i]) {
                 continue;
             }
             dfs(i, orders);
@@ -125,6 +125,6 @@ public class v261108_3_ai_answer {
         int[][] orders3 = {{0, 2, 0, 10, 1}, {3, 0, 0, 3, 1}};
         int capacity3 = 10;
         // 10
-        System.out.println(solve(orders3, capacity3));
+        System.out.println("ans:" + solve(orders3, capacity3));
     }
 }
