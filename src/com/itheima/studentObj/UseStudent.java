@@ -1,4 +1,4 @@
-package com.itheima.obj;
+package com.itheima.studentObj;
 
 /**
  * 测试类：创建学生对象，调用属性和方法

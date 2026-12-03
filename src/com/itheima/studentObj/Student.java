@@ -1,4 +1,4 @@
-package com.itheima.obj;
+package com.itheima.studentObj;
 
 /**
  * JavaBean：学生实体类

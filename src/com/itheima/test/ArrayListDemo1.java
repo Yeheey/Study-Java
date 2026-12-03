@@ -32,22 +32,18 @@ public class ArrayListDemo1 {
             if (list.get(i).getName().equals("三")) System.out.println("找到小三");
             if (list.get(i).getName() == "三") System.out.println("找到小三");
             if (list.get(i).getName().equalsIgnoreCase("JACK")) System.out.println("找到JACK");
-            
-            
         }
         
         ArrayList<Integer> tmp = new ArrayList<>(Arrays.asList(11, 23, 3, 0, 99, 156, 221, 93));
         // tmp.sort(null);
         tmp.sort(Comparator.reverseOrder());
         
-        for (int i = 0; i < tmp.size(); i++) {
-            System.out.println(tmp.get(i));
+        for (Integer integer : tmp) {
+            System.out.println(integer);
         }
         
         // 按年龄从小到大排序 按名字 从大到小排序 最后按照id从小到大排序
-        list.sort(Comparator.comparingInt((Student p) -> p.getAge())
-            .thenComparing(p -> p.getName()).reversed()
-            .thenComparing(p -> p.getId()));
+        list.sort(Comparator.comparingInt((Student p) -> p.getAge()).thenComparing(p -> p.getName()).reversed().thenComparing(p -> p.getId()));
         
         for (int i = 0; i < list.size(); i++) {
             System.out.println(list.get(i).getName());

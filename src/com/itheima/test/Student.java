@@ -1,5 +1,10 @@
 package com.itheima.test;
 
+/**
+ * alt+（fn）+insert快速生成构造函数和方法
+ * tab+tab+回车可以生成空参构造方法
+ * */
+
 public class Student {
     private String id;
     private String name;
