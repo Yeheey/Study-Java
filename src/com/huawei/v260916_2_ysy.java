@@ -41,8 +41,6 @@ public class v260916_2_ysy {
         
         
         while (top < bottom && left < right) {
-            
-            
             // 1.从左到右 固定top
             for (int i = left; i < right; i++) {
                 if (isValid(matrix[top][i])) {

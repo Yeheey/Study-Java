@@ -66,7 +66,13 @@ public class v260729_1 {
     static void main() {
         int n = 5;
         int[] nums = {3, 5, 5, 2, 3};
+        // [3]
         System.out.print(solve(n, nums));
+        
+        int n1 = 5;
+        int[] nums1 = {2, 3, 6, 2, 4};
+        // [6]
+        System.out.println(solve(n1, nums1));
     }
 }
 

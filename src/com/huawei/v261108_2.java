@@ -5,7 +5,7 @@ import java.util.List;
 
 public class v261108_2 {
     /*
-        【HTTP 访问日志峰值请求数】
+        【26.11.08-2】【HTTP 访问日志峰值请求数】--【滑动窗口】
         题目描述
         网关为每个到达的HTTP请求记录一行访问日志（含方法、路径、时间戳）。
         给定按到达顺序排列的日志与窗口大小windowMs，以每条请求的时间戳作为窗口左端点 t，
@@ -29,6 +29,7 @@ public class v261108_2 {
         }
         String[] arr = s.split(" ");
         List<Integer> time = new ArrayList<>();
+        
         // 窗口大小windowMs
         int windowMs = Integer.parseInt(arr[0]);
         if (arr.length < 4 || windowMs == 0) {

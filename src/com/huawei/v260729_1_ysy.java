@@ -49,7 +49,7 @@ public class v260729_1_ysy {
         while (idx < len) {
             int cur = energies[idx]; // 查看当前上场的能量球
             if (q.isEmpty()) {
-                // 如果队列空  先存一个能量球
+                // 如果队列空 先存一个能量球
                 q.offer(cur);
                 if (idx == len - 1) {
                     res.add(cur);
@@ -61,11 +61,10 @@ public class v260729_1_ysy {
                 }
             }
             int top = q.peek(); // 查看队首 - 上一次存活的能量球
-            if (top > cur) {
-                // q队内不操作
-            } else if (top == cur) {
+            if (top == cur) {
                 q.poll();
-            } else {
+            }
+            if (top < cur) {
                 q.poll();
                 q.offer(cur);
             }

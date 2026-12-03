@@ -1,4 +1,4 @@
-package leetcode;
+package com.leetcode;
 
 public class demo1 {
     public static void main(String[] args) {

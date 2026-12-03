@@ -2,7 +2,7 @@ package com.huawei;
 
 import java.util.*;
 
-public class v260816_3_todo {
+public class v260816_3_ai_answer {
     /*
     21.【26.8.16-3】智能家居模式调度优化 AI
     题目描述
@@ -14,7 +14,6 @@ public class v260816_3_todo {
     已知家里电网的最高承受功率max_power。若同一时刻有多个模式同时运行，则总功率为各模式功率之和。如果总功率大于max_power，则会导致跳闸。
     系统允许永久删除(关闭)任意若干个模式，使剩余模式在任意时刻同时运行时永不跳闸。
     请你计算:最少需要删除多少个模式?
-    
     
     输入描述：
     · max_power:整数代表用户电网能承受的最大总电功率，取值1<=max_power<=10^6

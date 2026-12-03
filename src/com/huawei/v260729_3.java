@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 public class v260729_3 {
     /*
-     【路口等待时间】
+     【26.7.29-3】【路口等待时间】
      题目描述
      十字路口的红绿灯分为东西向（E/W）和南北向（S/N）两组，两组状态始终相反。东西向红灯亮 R 秒，然后绿灯亮 G 秒，不断循环；
      南北向则相反——绿灯亮 R 秒，然后红灯亮 G 秒。刚开始时（0秒）东西方向是红灯，南北方向是绿灯。
@@ -88,7 +88,6 @@ public class v260729_3 {
         return res;
     }
     
-    //【改动3：main方法签名修复】
     public static void main(String[] args) {
         int r = 3;
         int g = 5;
@@ -96,6 +95,7 @@ public class v260729_3 {
         int[] time = {0, 1, 3, 6};
         // [9,9]
         System.out.println(Arrays.toString(solve(r, g, dir, time)));
+        
         int r1 = 2;
         int g1 = 3;
         String[] dir1 = {"E", "E", "S"};

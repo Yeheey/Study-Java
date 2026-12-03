@@ -60,6 +60,35 @@ public class v260805_2_answer {
     
     static void main() {
         String[] s = {"G", "B", "A", "F", "D", "C", "B", "Z", "O", "P", "Q", "X", "Y"};
+        // "A-D,F,G,O-Q,X-Z"
         System.out.println(solve(s));
+        
+        String[] s1 = {"A"};
+        // "A"
+        System.out.println(solve(s1));
+        
+        String[] arr1 = {"G","B","A","F","D","C"};
+        // "A-D,F,G"
+        System.out.println(solve(arr1));
+        
+        String[] arr2 = {"A","C","B"};
+        // "A-C"
+        System.out.println(solve(arr2));
+        
+        String[] arr3 = {"A","A","B","B"};
+        // "A,B"
+        System.out.println(solve(arr3));
+        
+        String[] arr4 = {"Z"};
+        // "Z"
+        System.out.println(solve(arr4));
+        
+        String[] arr5 = {"M","N"};
+        // "M,N"
+        System.out.println(solve(arr5));
+        
+        String[] arr6 = {"X","Y","Z"};
+        // "X-Z"
+        System.out.println(solve(arr6));
     }
 }

@@ -41,7 +41,19 @@ public class v260812_1 {
     
     static void main() {
         int[][] modes = {{1, 3}, {2, 5}, {4, 7}, {6, 9}, {8, 10}, {11, 12}};
-        int ans = solve(modes);
-        System.out.print(ans); // 4
+        // 4
+        System.out.println(solve(modes));
+        
+        int[][] modes1 = {{1, 3}, {2, 4}, {3, 3}, {4, 4}};
+        // 2
+        System.out.println(solve(modes1));
+        
+        int[][] modes2 = {{3, 5}};
+        // 1
+        System.out.println(solve(modes2));
+        
+        int[][] modes3 = {{1, 2}, {2, 3}, {3, 4}, {4, 5}, {6, 7}, {8, 8}};
+        //
+        System.out.println(solve(modes3));
     }
 }

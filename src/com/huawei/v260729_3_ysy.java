@@ -82,6 +82,7 @@ public class v260729_3_ysy {
         int[] time = {0, 1, 3, 6};
         // [9,9]
         System.out.println(Arrays.toString(solve(r, g, dir, time)));
+        
         int r1 = 2;
         int g1 = 3;
         String[] dir1 = {"E", "E", "S"};

@@ -2,9 +2,9 @@ package com.huawei;
 
 import java.util.Arrays;
 
-public class v261125_3_answer {
+public class v261118_3_answer {
     /*
-        【矩阵中最大的同元素矩形面积】
+        【26.11.18】【矩阵中最大的同元素矩形面积】--【枚举】
         题目描述
         给出一个 m × n 矩阵 (1 ≤ m, n ≤ 30)，矩阵中每个单元格的面积为 1，矩阵中的元素均为整数，请求出矩阵中同元素的最大矩阵面积。（不考虑有多个相同面积的情形）
         同元素矩形指由连续若干行、连续若干列构成，且其中所有元素都相同的子矩形，其边与原矩阵的行、列平行。
@@ -24,8 +24,10 @@ public class v261125_3_answer {
         for (int top = 0; top < rows; top++) {
             boolean[] valid = new boolean[cols];
             Arrays.fill(valid, true);
+            
             for (int bottom = top; bottom < rows; bottom++) {
                 int width = 0;
+                
                 for (int c = 0; c < cols; c++) {
                     valid[c] &= matrix[bottom][c] == matrix[top][c];
                     if (!valid[c]) width = 0;

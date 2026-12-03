@@ -4,7 +4,7 @@ import java.util.*;
 
 public class v261129_2_ysy {
     /*
-        【矿区储量分析】--【网格BFS】
+        【26.11.29】【矿区储量分析】--【网格BFS】
         题目描述
         给定一个 M × N 的二维网格，每个网格表示一个矿区位置的储量。若储量为 0，表示该位置无矿区。若储量为正整数，表示该位置有矿区且储量为该数值。
         矿区由相邻（上下左右四个方向）的储量非零网格组成连通区域。一个矿区的总储量等于该连通区域内所有网格的储量之和。
@@ -44,10 +44,7 @@ public class v261129_2_ysy {
                 curSum += matrix[newI][newJ];
                 q.add(new int[]{newI, newJ});
             }
-            
         }
-        
-        
     }
     
     public static int solve(int k, int[][] matrix) {

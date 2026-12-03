@@ -1,4 +1,4 @@
-package leetcode;
+package com.leetcode;
 
 public class ListNode {
     int val; // 链表的数据域

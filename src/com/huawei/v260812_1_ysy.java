@@ -1,10 +1,11 @@
 package com.huawei;
 
 import java.util.Arrays;
+import java.util.Comparator;
 
 public class v260812_1_ysy {
     /*
-    【26.8.12-1】LLM推理批次最大化--【贪心】--13min--【❌️想不到右端点排序】
+    【26.8.12-1】LLM推理批次最大化--【贪心】--三刷10min 【📌思路！！】
     题目描述
     大语言模型推理时，显存中有一个 KV Cache，用于存储各请求的键值对。
     现有 N 个推理请求排队，第 i 个请求需要占用 KV Cache 中一段连续位置 [Li,Ri]。每个位置同一时间只能分配给一个请求。
@@ -23,26 +24,22 @@ public class v260812_1_ysy {
     */
     
     static int solve(int[][] modes) {
-        int len = modes.length; // 长度1 <= len <= 10^5
-        if (len == 1) {
+        int n = modes.length;
+        if (n == 1) {
             return 1;
         }
+        // 右端点升序 让后面的可以塞更多
+        Arrays.sort(modes, Comparator.comparingInt(a -> a[1]));
         
-        // 右端点升序
-        Arrays.sort(modes, (a, b) -> a[1] - b[1]);
+        int[] pre = modes[0];
+        int res = 1; // 默认先选中第一个
         
-        // 先选第一个 右端点最小 后面可选的空间越大
-        int res = 1;
-        // 初始化前一个右端点 是第一个区间的右端点 当不重叠时 更新
-        int lastRight = modes[0][1];
-        
-        for (int i = 1; i < len; i++) {
-            int curLeft = modes[i][0];
-            int curRight = modes[i][1];
-            
-            if (curLeft > lastRight) {
-                lastRight = curRight;
-                res += 1;
+        for (int i = 1; i < n; i++) {
+            int[] cur = modes[i];
+            if (cur[0] > pre[1]) {
+                // 当前不重叠
+                res++;
+                pre = cur;
             }
         }
         
@@ -52,6 +49,18 @@ public class v260812_1_ysy {
     static void main() {
         int[][] modes = {{1, 3}, {2, 5}, {4, 7}, {6, 9}, {8, 10}, {11, 12}};
         // 4
-        System.out.print(solve(modes));
+        System.out.println(solve(modes));
+        
+        int[][] modes1 = {{1, 3}, {2, 4}, {3, 3}, {4, 4}};
+        // 2
+        System.out.println(solve(modes1));
+        
+        int[][] modes2 = {{3, 5}};
+        // 1
+        System.out.println(solve(modes2));
+        
+        int[][] modes3 = {{1, 2}, {2, 3}, {3, 4}, {4, 5}, {6, 7}, {8, 8}};
+        // 4
+        System.out.println(solve(modes3));
     }
 }

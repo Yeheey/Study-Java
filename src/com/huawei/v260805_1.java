@@ -42,6 +42,15 @@ public class v260805_1 {
     
     static void main() {
         int[] nums = {1, 3, 4, 5, 7, 9, 11};
-        System.out.print(solve(nums));
+        // 4
+        System.out.println(solve(nums));
+        
+        int[] nums1 = {0, 10000, 2, 9999};
+        // 4
+        System.out.println(solve(nums1));
+        
+        int[] nums2 = {2, 3, 5, 7, 8};
+        // 3
+        System.out.println(solve(nums2));
     }
 }

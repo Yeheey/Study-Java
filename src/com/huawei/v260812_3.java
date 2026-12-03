@@ -63,7 +63,12 @@ public class v260812_3 {
     static void main() {
         int[] nums = {3, 4, 2, 1};
         int k = 4;
-        int ans = solve(nums, k);
-        System.out.println(ans);
+        // 4
+        System.out.println(solve(nums, k));
+        
+        int[] nums1 = {4, 3, 6, 9, 7};
+        int k1 = 2;
+        // 16
+        System.out.println(solve(nums1, k1));
     }
 }

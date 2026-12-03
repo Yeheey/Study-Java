@@ -4,13 +4,14 @@ import java.util.*;
 
 public class v260712_2 {
     /*
-        【查找满足条件的数据包】--【单调栈】
+        【查找满足条件的数据包】
         题目描述
         在数据包传输系统中，为了优化网络带宽利用率，系统需要对数据包序列进行处理，找出每个数据包右侧第一个满足某些条件、优先级更高的数据包。
         每个数据包的格式为：<priority>:<weight>，其中：
-    <priority> 是数据包的优先级（正整数，1 ≤ priority ≤ 10^5，数值越大优先级越高）
-    <weight> 是数据包的权重（正整数，1 ≤ weight ≤ 10^5）
-        系统需要按照以下规则处理数据包：搜索整个数据包序列（从左到右），对于每个数据包，找出其右侧第一个同时满足如下条件的数据包：
+           · <priority> 是数据包的优先级（正整数，1 ≤ priority ≤ 10^5，数值越大优先级越高）
+           · <weight> 是数据包的权重（正整数，1 ≤ weight ≤ 10^5）
+        系统需要按照以下规则处理数据包：搜索整个数据包序列·
+        （从左到右），对于每个数据包，找出其右侧第一个同时满足如下条件的数据包：
         条件1：目标数据包的 priority 必须大于当前数据包的 priority
         条件2：目标数据包的 weight 必须等于当前数据包的 weight
         请编写一个方法，实现数据包右侧第一个满足条件的数据包查找功能。
@@ -59,7 +60,7 @@ public class v260712_2 {
             stack.push(i);
         }
         
-        System.out.println("map:" + map);
+        // System.out.println("map:" + map);
         return res;
     }
     
@@ -68,12 +69,12 @@ public class v260712_2 {
         // [5, 5, 10, 7, 11, 12, 10, 11, 0, 0, 0, 0]
         System.out.println(Arrays.toString(solve(packets)));
         
-        // int[][] arr = {{5, 10}, {6, 10}, {4, 10}};
-        // // [2,0,0]
-        // System.out.println(Arrays.toString(solve(arr)));
-        //
-        // int[][] arr1 = {{5, 10}, {7, 22}};
-        // // [0,0]
-        // System.out.println(Arrays.toString(solve(arr1)));
+        int[][] arr = {{5, 10}, {6, 10}, {4, 10}};
+        // [2,0,0]
+        System.out.println(Arrays.toString(solve(arr)));
+
+        int[][] arr1 = {{5, 10}, {7, 22}};
+        // [0,0]
+        System.out.println(Arrays.toString(solve(arr1)));
     }
 }
