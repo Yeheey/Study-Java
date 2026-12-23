@@ -1,0 +1,39 @@
+# 优先级：properties>yml>yaml
+# 基本语法：
+#◦ 大小写敏感
+#◦ 数据值前边必须有空格，作为分隔符
+#◦ 使用缩进表示层级关系
+#◦ 缩进时不允许使用 Tab 键，只允许使用空格（各个系统 Tab 对应的空格数目可能不同，导致层次混乱）。
+#◦ 缩进的空格数目不重要，只要相同层级的元素左侧对齐即可
+#◦ 表示注释，从这个字符一直到行尾，都会被解析器忽略。
+
+spring:
+  profiles:
+    active:
+      - dev # 激活dev的配置
+  application:
+    name: springboot
+server:
+  port: 8081
+
+name: abc
+# 对象
+person:
+  name: zhangsan # ${name}
+  age: 20
+
+# 对象行内写法
+person2: { name: zhangsan,age: 20 }
+
+# 数组
+address:
+  - beijing
+  - shanghai
+
+# 数组行内写法
+address2: [ beijing,shanghai ]
+
+# 纯量
+msg1: 'hello \n world' # 不会识别转义字符，会原样输出
+msg2: "hello \n world" # 会识别转义字符
+
