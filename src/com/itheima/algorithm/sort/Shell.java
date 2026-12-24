@@ -2,6 +2,9 @@ package com.itheima.algorithm.sort;
 
 import java.util.Arrays;
 
+import static com.itheima.algorithm.sort.SortHelper.exchange;
+import static com.itheima.algorithm.sort.SortHelper.greater;
+
 // 希尔排序
 public class Shell {
     /* 对数组a中的元素进行排序 */
@@ -30,18 +33,6 @@ public class Shell {
             // 【修正位置】这一组步长处理完，再缩小 h
             h /= 2;
         }
-    }
-    
-    /* 比较v元素是否大于w元素 */
-    private static boolean greater(Comparable v, Comparable w) {
-        return v.compareTo(w) > 0;
-    }
-    
-    /* 数组元素i和j交换位置 */
-    private static void exchange(Comparable[] a, int i, int j) {
-        Comparable t = a[i];
-        a[i] = a[j];
-        a[j] = t;
     }
     
     // 测试放同一个类里，或者单独新建 Test.java

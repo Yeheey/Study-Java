@@ -2,6 +2,8 @@ package com.itheima.algorithm.sort;
 
 import java.util.Arrays;
 
+import static com.itheima.algorithm.sort.SortHelper.less;
+
 // 归并排序
 public class Merge {
     private static Comparable[] assist;// 归并所需要的辅助数组
@@ -49,7 +51,7 @@ public class Merge {
             }
         }
         // 上面的循环结束后，如果退出循环的条件是p1<=mid，则证明左边小组中的数据已经归并完毕，如果退出循环的条件是p2<=hi,则证明右边小组的数据已经填充完毕；
-        // 所以需要把未填充完毕的数据继续填充到assist中,//下面两个循环，只会执行其中的一个
+        // 所以需要把未填充完毕的数据继续填充到assist中,下面两个循环，只会执行其中的一个
         while (p1 <= mid) {
             assist[i++] = a[p1++];
         }
@@ -60,22 +62,6 @@ public class Merge {
         for (int index = lo; index <= hi; index++) {
             a[index] = assist[index];
         }
-    }
-    
-    /*
-    比较v元素是否小于w元素
-    */
-    private static boolean less(Comparable v, Comparable w) {
-        return v.compareTo(w) < 0;
-    }
-    
-    /*
-    数组元素i和j交换位置
-    */
-    private static void exch(Comparable[] a, int i, int j) {
-        Comparable t = a[i];
-        a[i] = a[j];
-        a[j] = t;
     }
     
     public static void main(String[] args) throws Exception {

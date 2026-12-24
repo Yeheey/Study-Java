@@ -1,5 +1,8 @@
 package com.itheima.algorithm.sort;
 
+import static com.itheima.algorithm.sort.SortHelper.exchange;
+import static com.itheima.algorithm.sort.SortHelper.greater;
+
 // 插入排序
 public class Insertion {
     /*
@@ -11,28 +14,12 @@ public class Insertion {
             for (int j = i; j > 0; j--) {
                 if (greater(a[j - 1], a[j])) {
                     // 交换元素
-                    exch(a, j - 1, j);
+                    exchange(a, j - 1, j);
                 } else {
                     // 找到了该元素，结束
                     break;
                 }
             }
         }
-    }
-    
-    /*
-    比较v元素是否大于w元素
-    */
-    private static boolean greater(Comparable v, Comparable w) {
-        return v.compareTo(w) > 0;
-    }
-    
-    /*
-    数组元素i和j交换位置
-    */
-    private static void exch(Comparable[] a, int i, int j) {
-        Comparable t = a[i];
-        a[i] = a[j];
-        a[j] = t;
     }
 }

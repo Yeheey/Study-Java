@@ -2,6 +2,9 @@ package com.itheima.algorithm.sort;
 
 import java.util.Arrays;
 
+import static com.itheima.algorithm.sort.SortHelper.exchange;
+import static com.itheima.algorithm.sort.SortHelper.greater;
+
 // 选择排序
 public class Selection {
     /*
@@ -18,24 +21,8 @@ public class Selection {
                 }
             }
             // 交换i索引处和minIndex索引处的值
-            exch(a, i, minIndex);
+            exchange(a, i, minIndex);
         }
-    }
-    
-    /*
-    比较v元素是否大于w元素
-    */
-    private static boolean greater(Comparable v, Comparable w) {
-        return v.compareTo(w) > 0;
-    }
-    
-    /*
-    数组元素i和j交换位置
-    */
-    private static void exch(Comparable[] a, int i, int j) {
-        Comparable t = a[i];
-        a[i] = a[j];
-        a[j] = t;
     }
     
     // 测试代码
